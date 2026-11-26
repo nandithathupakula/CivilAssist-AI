@@ -1,7 +1,9 @@
-from fastapi import FastAPI, HTTPException
+import os
+from fastapi import FastAPI, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 import anthropic
+from backend.services.security_service import require_ai_access
 
 from backend.services.llm_service import llm_service
 from backend.services.rag_service import rag_service
@@ -20,7 +22,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "http://127.0.0.1:5173"
+        "http://127.0.0.1:5173",
+        *[origin.strip() for origin in os.getenv("ALLOWED_ORIGINS", "").split(",") if origin.strip()]
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -85,7 +88,7 @@ def health_check():
     }
 
 
-@app.post("/api/chat")
+@app.post("/api/chat", dependencies=[Depends(require_ai_access)])
 def chat(request: ChatRequest):
 
     try:
@@ -103,7 +106,7 @@ def chat(request: ChatRequest):
         )
 
 
-@app.post("/api/rag/chat")
+@app.post("/api/rag/chat", dependencies=[Depends(require_ai_access)])
 def rag_chat(request: ChatRequest):
 
     try:
@@ -179,7 +182,7 @@ def get_skills():
     }
 
 
-@app.post("/api/skills/execute")
+@app.post("/api/skills/execute", dependencies=[Depends(require_ai_access)])
 def execute_skill(request: SkillRequest):
 
     try:
@@ -213,3 +216,17 @@ from backend.services.compliance_service import (
 @app.get("/api/compliance/validate")
 def validate_compliance():
     return compliance_service.validate_team()
+
+
+
+from backend.services.security_service import require_demo_access
+
+
+@app.get("/api/auth/verify")
+def verify_demo_access(
+    access=Depends(require_demo_access)
+):
+    return {
+        "authenticated": True,
+        "message": "Demo access granted."
+    }

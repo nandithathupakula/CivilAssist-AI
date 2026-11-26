@@ -23,3 +23,5 @@ dist/
 # Generated outputs and vector database
 storage/outputs/
 storage/vector_db/
+storage/vector_db_backup_*/
+.venv-cloud/

@@ -12,6 +12,40 @@ const api = axios.create({
   },
 });
 
+const ACCESS_KEY = "civilassist_demo_password";
+
+export const saveDemoPassword = (password) => {
+  sessionStorage.setItem(ACCESS_KEY, password);
+};
+
+export const getDemoPassword = () => {
+  return sessionStorage.getItem(ACCESS_KEY) || "";
+};
+
+export const clearDemoPassword = () => {
+  sessionStorage.removeItem(ACCESS_KEY);
+};
+
+api.interceptors.request.use((config) => {
+  const password = getDemoPassword();
+
+  if (password && !config.headers["X-Demo-Password"]) {
+    config.headers["X-Demo-Password"] = password;
+  }
+
+  return config;
+});
+
+export const verifyDemoAccess = async (password) => {
+  const response = await api.get("/api/auth/verify", {
+    headers: {
+      "X-Demo-Password": password,
+    },
+  });
+
+  return response.data;
+};
+
 export const getHealth = async () => {
   const response = await api.get("/api/health");
   return response.data;
@@ -80,7 +114,7 @@ export const getErrorMessage = (error) => {
   }
 
   if (!error.response) {
-    return "Unable to connect to the backend. Make sure FastAPI is running.";
+    return "Unable to connect to the backend. Please try again.";
   }
 
   return "Something went wrong. Please try again.";
