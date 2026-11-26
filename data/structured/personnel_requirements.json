@@ -1,0 +1,43 @@
+{
+  "rfp_id": "RFP-2026-014",
+  "project": "Brookfield Avenue Corridor Improvements",
+  "dataset_type": "fictional_demo",
+  "personnel": [
+    {
+      "name": "Michael Anderson",
+      "role": "Project Manager",
+      "actual_years": 18,
+      "required_years": 15,
+      "required_state": "Kentucky",
+      "documented_states": ["Ohio", "Kentucky"],
+      "active_status": null
+    },
+    {
+      "name": "Sarah Mitchell",
+      "role": "Transportation Engineer",
+      "actual_years": 12,
+      "required_years": 10,
+      "required_state": "Kentucky",
+      "documented_states": ["Ohio", "Kentucky"],
+      "active_status": null
+    },
+    {
+      "name": "David Chen",
+      "role": "Water Resources Engineer",
+      "actual_years": 10,
+      "required_years": 8,
+      "required_state": "Kentucky",
+      "documented_states": ["Ohio"],
+      "active_status": null
+    },
+    {
+      "name": "James Wilson",
+      "role": "Construction Inspection Manager",
+      "actual_years": 15,
+      "required_years": 10,
+      "required_state": null,
+      "documented_states": [],
+      "active_status": null
+    }
+  ]
+}
